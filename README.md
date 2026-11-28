@@ -1,0 +1,1 @@
+# natures-checkmate-manual

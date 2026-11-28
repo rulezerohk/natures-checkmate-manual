@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>《生態棋局》Nature’s Checkmate — 說明書</title>
+<style>
+  :root{
+    --bg:#ffffff;
+    --bg-soft:#faf9f5;
+    --ink:#1f241f;
+    --muted:#6d746b;
+    --line:#e3e0d6;
+    --accent:#2f6b4f;
+    --accent-soft:#eaf3ee;
+    --warn:#a3541f;
+    --warn-soft:#fbf0e6;
+    --sw:272px;
+    --topbar-h:56px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei","Heiti TC",sans-serif;
+    font-size:16px;line-height:1.8;
+    -webkit-text-size-adjust:100%;
+  }
+  [hidden]{display:none !important}
+
+  /* ===== 標題與文字 ===== */
+  h1,h2,h3,h4{line-height:1.45;font-weight:700;letter-spacing:.01em}
+  h1{font-size:clamp(1.5rem,2.6vw,2rem);margin:0 0 4px}
+  h2{font-size:1.28rem;margin:56px 0 18px;padding-bottom:10px;border-bottom:2px solid var(--accent)}
+  h3{font-size:1.08rem;margin:34px 0 12px}
+  h4{font-size:.98rem;margin:22px 0 8px;color:var(--accent)}
+  p{margin:0 0 14px}
+  ul,ol{margin:0 0 14px;padding-left:1.35em}
+  li{margin:4px 0}
+  strong{font-weight:700}
+  .title-en{display:block;font-size:.95rem;font-weight:400;color:var(--muted);letter-spacing:.08em;margin-top:4px}
+  .doc-sub{color:var(--muted);font-size:.9rem;margin:0 0 26px}
+  .meta-line{margin:18px 0 0}
+
+  /* ===== 側欄目錄 ===== */
+  .sidebar{
+    position:fixed;top:0;left:0;bottom:0;width:var(--sw);
+    background:var(--bg-soft);border-right:1px solid var(--line);
+    padding:28px 18px 48px;overflow-y:auto;overscroll-behavior:contain;z-index:50;
+  }
+  .brand{font-weight:700;font-size:1.02rem;padding:0 10px}
+  .brand span{display:block;font-weight:400;font-size:.76rem;color:var(--muted);letter-spacing:.06em;margin-top:2px}
+  .nav{margin-top:26px;font-size:.92rem}
+  .nav ul{list-style:none;margin:0;padding:0}
+  .nav li{margin:0}
+  .nav a{
+    display:block;padding:6px 10px;border-radius:7px;color:var(--ink);
+    text-decoration:none;transition:background .15s,color .15s;
+  }
+  .nav a:hover{background:#f0eee6}
+  .nav>ul>li>a{font-weight:600}
+  .nav>ul>li>ul{margin:2px 0 10px 10px;padding-left:8px;border-left:1px solid var(--line)}
+  .nav>ul>li>ul a{font-size:.87rem;color:var(--muted);padding:4px 10px}
+  .nav a.active{background:var(--accent-soft);color:var(--accent);font-weight:600}
+
+  /* ===== 頂部列（行動裝置） ===== */
+  .topbar{
+    display:none;position:sticky;top:0;z-index:60;height:var(--topbar-h);
+    align-items:center;gap:12px;padding:0 14px;
+    background:rgba(255,255,255,.96);backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .menu-btn{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:7px 12px;border:1px solid var(--line);border-radius:8px;
+    background:#fff;color:var(--ink);font:inherit;font-size:.88rem;font-weight:600;cursor:pointer;
+  }
+  .menu-btn:hover{background:var(--accent-soft);color:var(--accent)}
+  .topbar-title{font-size:.92rem;font-weight:600;color:var(--muted)}
+  .scrim{
+    position:fixed;inset:0;background:rgba(20,24,20,.35);
+    opacity:0;pointer-events:none;transition:opacity .2s;z-index:45;
+  }
+  .scrim.show{opacity:1;pointer-events:auto}
+
+  /* ===== 主內容 ===== */
+  .main{margin-left:var(--sw)}
+  .page{max-width:960px;margin:0 auto;padding:56px 40px 160px}
+  section[id],h2[id],h3[id],h4[id]{scroll-margin-top:24px}
+
+  /* ===== 快速規則摘要 ===== */
+  .quick-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:6px 0 8px}
+  .qcard{
+    border:1px solid var(--line);border-left:4px solid var(--accent);
+    border-radius:10px;background:var(--bg-soft);padding:14px 18px;
+  }
+  .qcard h4{margin:0 0 8px;font-size:.95rem}
+  .qcard ul{margin:0;padding-left:1.15em;font-size:.92rem}
+  .qcard li{margin:3px 0}
+  .qcard p{margin:0 0 6px;font-size:.92rem}
+
+  /* ===== 搜尋工具列 ===== */
+  .toolbar{
+    position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+    background:var(--bg);padding:12px 0;margin:0 0 6px;border-bottom:1px solid var(--line);
+  }
+  .search-wrap{flex:1 1 240px;min-width:170px}
+  .search-wrap input{
+    width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:8px;
+    background:#fff;color:var(--ink);font:inherit;font-size:.9rem;
+  }
+  .search-wrap input:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{
+    border:1px solid var(--line);background:#fff;color:var(--muted);
+    border-radius:999px;padding:6px 14px;font:inherit;font-size:.86rem;cursor:pointer;
+    transition:background .15s,color .15s,border-color .15s;
+  }
+  .chip:hover{border-color:#c9e0d3;color:var(--accent)}
+  .chip.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+  .no-result{
+    margin:18px 0;padding:14px 16px;border:1px dashed var(--line);
+    border-radius:10px;background:var(--bg-soft);color:var(--muted);font-size:.9rem;
+  }
+
+  /* ===== 表格 ===== */
+  .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-bottom:10px}
+  table{width:100%;border-collapse:collapse;font-size:.89rem;line-height:1.7;background:#fff}
+  th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+  thead th{
+    background:var(--bg-soft);font-weight:700;font-size:.84rem;
+    color:var(--muted);letter-spacing:.02em;white-space:nowrap;
+  }
+  tbody tr:nth-child(even){background:#fcfbf7}
+  td:first-child strong{color:var(--accent);font-size:.95rem}
+  .qty-note{display:block;font-size:.74rem;color:var(--muted);font-weight:400;line-height:1.5}
+  .opts{list-style:none;margin:0;padding:0}
+  .opts li{margin:3px 0}
+  .opts b{color:var(--accent);font-weight:700;margin-right:2px}
+  td ul{padding-left:1.1em;margin:0}
+  td ul li{margin:2px 0}
+  td p{margin:0 0 6px;font-size:.89rem}
+
+  /* ===== 徽章 ===== */
+  .badge{
+    display:inline-block;font-size:.74rem;line-height:1.6;padding:1px 8px;
+    border-radius:999px;border:1px solid;margin:2px 4px 2px 0;
+    white-space:nowrap;font-weight:600;
+  }
+  .badge.atk{color:#3a4a40;border-color:#cfd8d0;background:#f3f6f3}
+  .badge.hit{color:var(--accent);border-color:#c9e0d3;background:var(--accent-soft)}
+  .badge.no{color:var(--warn);border-color:#eed3bd;background:var(--warn-soft)}
+
+  /* ===== 回到頂端 ===== */
+  #toTop{
+    position:fixed;right:22px;bottom:22px;z-index:70;
+    display:inline-flex;align-items:center;gap:6px;
+    padding:10px 15px;border-radius:999px;border:1px solid var(--line);
+    background:#fff;color:var(--ink);font:inherit;font-size:.84rem;font-weight:600;
+    box-shadow:0 6px 20px rgba(0,0,0,.08);cursor:pointer;
+    opacity:0;transform:translateY(10px);pointer-events:none;transition:.22s;
+  }
+  #toTop.show{opacity:1;transform:none;pointer-events:auto}
+  #toTop:hover{background:var(--accent-soft);color:var(--accent);border-color:#c9e0d3}
+
+  /* ===== 行動裝置 ===== */
+  @media (max-width:1000px){
+    .topbar{display:flex}
+    .sidebar{
+      transform:translateX(-100%);transition:transform .25s ease;
+      box-shadow:0 0 40px rgba(0,0,0,.15);width:min(86vw,320px);
+    }
+    .sidebar.open{transform:translateX(0)}
+    .main{margin-left:0}
+    .page{padding:32px 20px 120px}
+    .toolbar{top:var(--topbar-h)}
+    section[id],h2[id],h3[id],h4[id]{scroll-margin-top:80px}
+  }
+
+  @media (max-width:760px){
+    table,thead,tbody,tr,td,th{display:block}
+    thead{display:none}
+    .table-wrap{overflow:visible}
+    table{border:none;background:none;font-size:.9rem}
+    tbody tr{
+      border:1px solid var(--line);border-radius:10px;
+      margin:0 0 12px;padding:12px 14px;background:#fff;
+    }
+    tbody tr:nth-child(even){background:#fcfbf7}
+    td{border:0;padding:7px 0}
+    td+td{border-top:1px dashed var(--line)}
+    td::before{
+      content:attr(data-label);display:block;
+      font-size:.73rem;font-weight:700;letter-spacing:.04em;
+      color:var(--muted);margin-bottom:2px;
+    }
+    td:first-child{padding-top:0}
+    td:first-child::before{display:none}
+    td:first-child strong{font-size:1rem}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== 行動裝置頂部列 ===== -->
+<header class="topbar">
+  <button class="menu-btn" id="menuToggle" type="button" aria-expanded="false" aria-controls="sidebar">☰ 目錄</button>
+  <span class="topbar-title">《生態棋局》說明書</span>
+</header>
+<div class="scrim" id="scrim"></div>
+
+<!-- ===== 側欄目錄 ===== -->
+<aside class="sidebar" id="sidebar">
+  <div class="brand">《生態棋局》<span>NATURE’S CHECKMATE 說明書</span></div>
+  <nav class="nav" aria-label="目錄">
+    <ul>
+      <li><a href="#intro">介紹</a></li>
+      <li><a href="#quick-rules">快速規則摘要</a></li>
+      <li><a href="#rules">遊戲規則</a>
+        <ul>
+          <li><a href="#advanced">進階玩法規則</a></li>
+          <li><a href="#basic">基礎規則</a></li>
+        </ul>
+      </li>
+      <li><a href="#cards">主要卡牌功能說明書</a>
+        <ul>
+          <li><a href="#cat-terrain">地形</a></li>
+          <li><a href="#cat-cost">消耗</a></li>
+          <li><a href="#cat-creature">生物</a></li>
+          <li><a href="#cat-plant">植物</a></li>
+          <li><a href="#cat-status">狀態</a></li>
+        </ul>
+      </li>
+      <li><a href="#appendix">說明書符錄</a>
+        <ul>
+          <li><a href="#pit-water">水坑</a></li>
+          <li><a href="#pit-mud">泥坑</a></li>
+          <li><a href="#common-notes">所有卡牌的備註</a></li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+</aside>
+
+<!-- ===== 主內容 ===== -->
+<main class="main">
+<div class="page">
+
+  <!-- ========== 介紹 ========== -->
+  <section id="intro">
+    <h1>《生態棋局》<span class="title-en">Nature’s Checkmate</span></h1>
+    <p class="doc-sub">兩人對戰卡牌遊戲 · 說明書</p>
+
+    <p>《生態棋局》(Nature’s Checkmate) 是一款兩人對戰的卡牌遊戲。</p>
+    <p>在這款遊戲裡，你指揮的不是英雄或機械人，而是蜥蜴。你唯一的武器，是整個生態系。</p>
+    <p>遊戲目標很純粹：消滅對手所有的蜥蜴。開局時，每人有 5 張手牌，場上已經佈署好 2 隻蜥蜴、以及水與泥等地形。</p>
+    <p>戰鬥就像真實的食物鏈：你可以為蜥蜴附加荷葉作為護盾，但盾會被「蚜蟲」吃掉；蚜蟲又會被「蜘蛛」捕抓；蜘蛛又會害怕「麻雀」。你也可以為蜥蜴裝備「寄居蟹」的殼作為裝甲，或打出「坑」讓牠躲藏，以避開敵人的攻擊。</p>
+    <p>地形更是戰局的關鍵，適時打出「水」或「泥」，在水中養滿「食人魚」能咬穿對手，在泥地裏集結「紅火蟻」大軍也能發動突擊。</p>
+    <p>這款遊戲無需任何額外零件，打開牌組就能直接遊玩。你不再是指揮軍隊，而是輕輕撥動一個生態網絡，讓自然生態為你而戰。蜥蜴是國王，但牠的生死，完全取決於你所塑造的環境。</p>
+
+    <h3>遊戲賣點</h3>
+    <ul>
+      <li>無需額外零件，也沒有「持續多少回合」和「每回合觸發一次」的麻煩計算。</li>
+      <li>攻擊敵方蜥蜴時，只需將卡牌蓋在敵方蜥蜴的血量上表示扣除，能看到多少血就代表剩多少血，方便又直觀。</li>
+      <li>1v1 平均遊戲時長：35 至 45 分鐘。</li>
+    </ul>
+
+    <p class="meta-line">
+      <span class="badge atk">1v1 平均遊戲時長：35–45 分鐘</span>
+      <span class="badge hit">無需額外零件</span>
+      <span class="badge hit">直觀的血量扣除</span>
+    </p>
+  </section>
+
+  <!-- ========== 快速規則摘要 ========== -->
+  <section id="quick-rules">
+    <h2>快速規則摘要</h2>
+
+    <div class="quick-grid">
+
+      <div class="qcard">
+        <h4>勝負條件</h4>
+        <ul>
+          <li>若敵方場上無蜥蜴，則立即獲勝。</li>
+          <li>若己方場上無蜥蜴，則敗。</li>
+        </ul>
+      </div>
+
+      <div class="qcard">
+        <h4>回合流程</h4>
+        <ul>
+          <li>每個玩家回合中，通常僅可執行下列<b>其中一項主要行動</b>：依手牌或場上卡牌規則執行一個行動（放置卡牌或發動效果），或從牌庫抽 1 張牌（手牌數量無上限）。</li>
+          <li>若輪到你時手牌只有 4 張或以下，需立即抽 1 張牌；此抽牌不屬於主要行動，無需花費回合。</li>
+          <li>若需抽牌而牌庫為空，必須選擇 1 隻己方蜥蜴承受 1 點飢餓傷害（優先攻擊排序：血 &gt; 盾／殼；可攻擊躲在坑裏的蜥蜴）。</li>
+        </ul>
+      </div>
+
+      <div class="qcard">
+        <h4>優先攻擊排序</h4>
+        <ul>
+          <li><b>盾 &gt; 殼 &gt; 血</b>：先攻擊盾，再攻擊殼，然後才能攻擊血。</li>
+          <li><b>血 &gt; 盾／殼</b>：先攻擊血量，可無視盾和殼。</li>
+          <li>盾：可疊加多個在蜥蜴上，但容易被克制。</li>
+          <li>殼：與盾功能相同，但不會被蚜蟲或白蟻攻擊。</li>
+          <li>血：蜥蜴血量上限為 3，血量扣光則代表死亡。</li>
+        </ul>
+      </div>
+
+      <div class="qcard">
+        <h4>牌庫</h4>
+        <ul>
+          <li>雙方共用同一個牌庫。</li>
+          <li>牌庫耗盡時，依然可以在自己的回合打出剩餘手牌或發動場上的卡牌。</li>
+          <li>只有在手牌無合法可出、且場上無合法可發動效果時，才可以 Pass 跳過該回合。</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========== 遊戲規則 ========== -->
+  <section id="rules">
+    <h2>遊戲規則</h2>
+
+    <h3 id="advanced">進階玩法規則</h3>
+    <ul>
+      <li><b>A：</b>開始之前雙方議定雙方禁用一種卡牌，從牌庫裏拿走被禁用的卡。</li>
+      <li><b>B：</b>將場上預先部署的 4 張蜥蜴改成 2 張蜥蜴，雙方都只有 1 隻蜥蜴，共 2 張蜥蜴，開局時應全數部署，之後牌庫不會再抽到蜥蜴。</li>
+    </ul>
+
+    <h3 id="basic">基礎規則</h3>
+
+    <h4>遊戲目標與勝負</h4>
+    <ul>
+      <li>若敵方場上無蜥蜴，則立即獲勝；若己方場上無蜥蜴，則敗。</li>
+    </ul>
+
+    <h4>牌庫</h4>
+    <ul>
+      <li>雙方共用同一個牌庫。</li>
+      <li>牌庫耗盡時，依然可以在自己的回合打出剩餘手牌或發動場上的卡牌；只有在手牌無合法可出、且場上無合法可發動效果時，才可以 Pass 跳過該回合。</li>
+    </ul>
+
+    <h4>開局</h4>
+    <ul>
+      <li>雙方各自場上預先部署：2 張蜥蜴、1 張水、1 張泥；共 4 張蜥蜴，開局時應全數部署，之後牌庫不會再抽到蜥蜴。</li>
+      <li>雙方開局隨機抽 5 張牌作為起始手牌。</li>
+    </ul>
+
+    <h4>回合流程</h4>
+    <p>每個玩家回合中，玩家通常僅可在 1 回合內選擇執行下列其中一項主要行動：</p>
+    <ol>
+      <li>根據手牌或場上的卡牌規則，從 (A)、(B)、(C)、(D) 之中選擇一個該回合要執行的行動，例如放置卡牌或發動效果。</li>
+      <li>從牌庫裏抽 1 張牌（手牌數量無上限）。</li>
+    </ol>
+    <p>若輪到你的回合時，你的手牌只有 4 張或以下，則需立即抽 1 張牌，此抽牌不屬於主要行動，因此無需花費回合；若需要抽牌而牌庫為空時，必須選擇 1 隻己方蜥蜴承受 1 點飢餓傷害，扣除 1 血；此飢餓傷害的優先攻擊排序：血 &gt; 盾／殼；此傷害可攻擊躲在坑裏的蜥蜴。</p>
+
+    <h4>優先攻擊</h4>
+    <ul>
+      <li><b>盾 &gt; 殼 &gt; 血：</b>代表先攻擊盾，再攻擊殼，然後才能攻擊血。</li>
+      <li><b>血 &gt; 盾／殼：</b>代表先攻擊血量，可無視盾和殼。</li>
+      <li><b>盾：</b>可以疊加多個在蜥蜴上，但容易被克制。</li>
+      <li><b>殼：</b>與盾的功能相同，但不會被蚜蟲或白蟻攻擊。</li>
+      <li><b>血：</b>蜥蜴的血量上限為三，血量扣光則代表死亡。</li>
+    </ul>
+  </section>
+
+  <!-- ========== 主要卡牌功能說明書 ========== -->
+  <section id="cards">
+    <h2>主要卡牌功能說明書</h2>
+
+    <div class="toolbar">
+      <div class="search-wrap">
+        <input type="search" id="cardSearch" placeholder="搜尋卡牌名稱或效果…" aria-label="搜尋卡牌名稱或效果">
+      </div>
+      <div class="chips" role="group" aria-label="卡牌類別篩選">
+        <button class="chip active" type="button" data-cat="all">全部</button>
+        <button class="chip" type="button" data-cat="terrain">地形</button>
+        <button class="chip" type="button" data-cat="cost">消耗</button>
+        <button class="chip" type="button" data-cat="creature">生物</button>
+        <button class="chip" type="button" data-cat="plant">植物</button>
+        <button class="chip" type="button" data-cat="status">狀態</button>
+      </div>
+    </div>
+
+    <p id="noResult" class="no-result" hidden>找不到符合條件的卡牌，請嘗試其他關鍵字或切換類別。</p>
+
+    <!-- ===== 地形 ===== -->
+    <section class="cat" data-cat="terrain" id="cat-terrain">
+      <h3>地形</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>卡牌</th><th>數量</th><th>手牌上使用</th><th>場上效果／作用</th><th>攻擊範圍</th><th>提醒與備註</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="卡牌"><strong>水</strong></td>
+              <td data-label="數量">6<span class="qty-note">含開局 2 張</span></td>
+              <td data-label="手牌上使用">
+                <ul class="opts">
+                  <li><b>(A)</b> 放在己方場上。</li>
+                  <li><b>(B)</b> 放在任意一方的「坑」上，結合成「水坑」。</li>
+                </ul>
+              </td>
+              <td data-label="場上效果／作用">場上的「水」可疊加 蚊、水黽、食人魚、電鰻、寄居蟹、招潮蟹。</td>
+              <td data-label="攻擊範圍">—</td>
+              <td data-label="提醒與備註">「暴曬」能將場上的 1 張水和該水上的卡牌一併放入棄牌區。</td>
+            </tr>
+            <tr>
+              <td data-label="卡牌"><strong>坑</strong></td>
+              <td data-label="數量">3</td>
+              <td data-label="手牌上使用">
+                <ul class="opts">
+                  <li><b>(A)</b> 放在任意 1 隻己方蜥蜴的底下；躲在坑裏的蜥蜴不會受到「牙」以及食人魚、招潮蟹、電鰻等水系生物的攻擊。</li>
+                  <li><b>(B)</b> 放在己方場上 1 張水的底下，結合成「水坑」。</li>
+                </ul>
+              </td>
+              <td data-label="場上效果／作用">—</td>
+              <td data-label="攻擊範圍">—</td>
+              <td data-label="提醒與備註">
+                <ul>
+                  <li>任何一方在該坑上放置水／泥時，蜥蜴都會被趕出坑。</li>
+                  <li>水與坑結合成水坑後，僅可用「暴曬」將坑上的水拿走。</li>
+                  <li>泥與坑結合成泥坑後，將無法被拆解。</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td data-label="卡牌"><strong>泥</strong></td>
+              <td data-label="數量">5<span class="qty-note">含開局 2 張</span></td>
+              <td data-label="手牌上使用">
+                <ul class="opts">
+                  <li><b>(A)</b> 放在己方場上。</li>
+                  <li><b>(B)</b> 放在任意一方的「坑」上，結合成「泥坑」。</li>
+                </ul>
+              </td>
+              <td data-label="場上效果／作用">場上的「泥」可疊加 蚜蟲、蜘蛛、紅火蟻、白蟻、麻雀等陸地生物。</td>
+              <td data-label="攻擊範圍">—</td>
+              <td data-label="提醒與備註">—</td>
+            </tr>
+            <tr>
+              <td data-label="卡牌"><strong>暴曬</strong></td>
+              <td data-label="數量">1</td>
+              <td data-label="手牌上使用">
+                <ul class="opts">
+                  <li><b>(A)</b> 任意選擇 1 張在任何一方場上的水，連同該「暴曬」和該水上的所有卡牌一併放入棄牌區。</li>
+                </ul>
+              </td>
+              <td data-label="場上效果／作用">—</td>
+              <td data-label="攻擊範圍">—</td>
+              <td data-label="提醒與備註">—</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== 消耗 ===== -->
+    <section class="cat" data-cat="cost" id="cat-cost">
+      <h3>消耗</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>卡牌</th><th>數量</th><th>手牌上使用</th><th>場上效果／作用</th><th>攻擊範圍</th><th>提醒與備註</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="卡牌"><strong>牙</strong></td>
+              <td data-label="數量">7</td>
+              <td data-label="手牌上使用">
+                <ul class="opts">
+                  <li><b>(A)</b> 任意選擇對 1 隻敵方蜥蜴造成 1 傷害；並將該「牙」蓋在敵方蜥蜴上。</li>
+                </ul>
+              </td>
+              <td data-label="場上效果／作用">—</td>
+              <td data-label="攻擊範圍">
+                <span class="badge atk">盾 &gt; 殼 &gt; 血</span>
+                <span class="badge no">不能攻擊坑中蜥蜴</span>
+              </td>
+              <td data-label="提醒與備註">
+                <ul>
+                  <li>攻擊敵方蜥蜴時，將「牙」蓋在蜥蜴的血上，代表該蜥蜴已扣血。</li>
+                  <li>當敵方使用卡牌回復該血時，血上的「牙」會一併被放入棄牌區。</li>
+                  <li>蓋在盾／殼上的「牙」，會隨着該盾／殼被扣除至 0 時，一併放入棄牌區。</li>
+                  <li>當該蜥蜴死亡時，其上的「牙」會一併放入棄牌區。</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td data-label="卡牌"><strong>爪</strong></td>
+              <td data-label="數量">4</td>
+              <td data-label="手牌上使用">
+                <ul class="opts">
+                  <li><b>(A)</b> 任意選擇對 1 隻敵方蜥蜴造成 1 傷害；並將該「爪」蓋在敵方蜥蜴上。</li>
+                </ul>
+              </td>
+              <td data-label="場上效果／作用">—</td>
+              <td data-label="攻擊範圍">
+                <span class="badge atk">盾 &gt; 殼 &gt; 血</span>
+                <span class="badge hit">可命中坑中蜥蜴</span>
+              </td>
+              <td data-label="提醒與備註">
+                <ul>
+                  <li>攻擊敵方蜥蜴時，將「爪」蓋在蜥蜴的血上，代表該蜥蜴已扣血。</li>
+                  <li>當敵方使用卡牌回復該血時，血上的「爪」會一併被放入棄牌區。</li>
+                  <li>蓋在盾／殼上的「爪」，會隨着該盾／殼被扣除至 0 時，一併放入棄牌區。</li>
+                  <li>當該蜥蜴死亡時，其上的「爪」則會一併放入棄牌區。</li>
+                </ul>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== 生物 ===== -->
+    <section class="cat" data-cat="creature" id="cat-creature">
+      <h3>生物</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>卡牌</th><th>數量</th><th>手牌上使用</th><th>場上效果／作用</th><th>攻擊範圍</th><th>提醒與備註</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="卡牌"><strong>蜥蜴</strong></td>
+              <td data-label="數量">4<span class="qty-note">含開局 4 張</span></td>
+              <td data-label="手牌上使用">—</td>
+              <td data-label="場上效果／作用">蜥蜴血量上限為 3，初始血量為 3。蜥蜴死亡後會被放入棄牌區（有「斷尾」除外）。</td>
+              <td data-label="攻擊範圍">—</td>
+              <td data-label="提醒與備註">蜥蜴無需花費回合即可躲在坑裏，躲在坑裏的蜥蜴不會受到「牙」以及食人魚、招潮蟹、電鰻等水系生物的攻擊。</td>
+            </tr>
+            <tr>
+              <td data-label="卡牌"><strong>蚜蟲</strong></td>
+              <td data-label="數量">3</td>
+              <td data-label="手牌上使用">
+                <ul class="opts">
+                  <li><b>(A)</b> 放在己方的泥／泥坑上。</li>
+                  <li><b>(B)</b> 任意選擇 1 隻己方蜥蜴回 1 血；並將該「蚜蟲」放入棄牌區。</li>
+                </ul>
+              </td>
+              <td data-label="場上效果／作用">
+                在泥／泥坑上時：
+                <ul class="opts">
+                  <li><b>(B)</b> 任意選擇 1 隻己方蜥蜴回 1 血；並將該「蚜蟲」放入棄牌區。</li>
+                  <li><b>(C)</b> 任意選擇 1 隻敵方蜥蜴扣除 1 盾；並將該「蚜蟲」蓋在敵方蜥蜴的盾上。</li>
+                </ul>
+              </td>
+              <td data-label="攻擊範圍">
+                <span class="badge atk">只扣盾</span>
+                <span class="badge hit">可命中坑中蜥蜴</span>
+              </td>
+              <td data-label="提醒與備註">
+                <ul>
+                  <li>在泥／泥坑上時有可能會被蜘蛛或麻雀吃掉。</li>
+                  <li>攻擊敵方蜥蜴時，將「蚜蟲」蓋在蜥蜴的盾上，代表該盾已扣除。</li>
+                  <li>蓋在盾上的蚜蟲，會隨着該盾被扣除至 0 時，一併放入棄牌區。</li>
+                  <li>當該蜥蜴死亡時，其上的蚜蟲則會一併放入棄牌區。</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td data-label="卡牌"><strong>蚊</strong></td>
+              <td data-label="數量">3</td>
+              <td data-label="手牌上使用">
+                <ul class="opts">
+                  <li><b>(A)</b> 放在己方水／水坑上。</li>
+                  <li><b>(B)</b> 任意選擇 1 隻己方蜥蜴回 1 血；並將該「蚊」放入棄牌區。</li>
+                </ul>
+              </td>
+              <td data-label="場上效果／作用">
+                在水／水坑上時：
+                <ul class="opts">
+                  <li><b>(C)</b> 任意選擇 1 隻己方蜥蜴回 2 血；並將該「蚊」放入棄牌區。</li>
+                </ul>
+              </td>
+              <td data-label="攻擊範圍">—</td>
+              <td data-label="提醒與備註">在水／水坑上時有可能會被水黽吃掉。</td>
+            </tr>
+            <tr>
+              <td data-label="卡牌"><strong>蜘蛛</strong></td>
+              <td data-label="數量">1</td>
+              <td data-label="手牌上使用">
+                <ul class="opts">
+                  <li><b>(A)</b> 放在敵方的泥／泥坑上，並將此泥／泥坑上的所有紅火蟻、白蟻、蚜蟲放入棄牌區。</li>
+                </ul>
+              </td>
+              <td data-label="場上效果／作用">若蜘蛛在泥／泥坑上時，敵方在同一個泥／泥坑上放置紅火蟻／白蟻／蚜蟲，這些卡牌依然會被在場的蜘蛛立即吃掉，無需額外花費回合吃掉；若敵方放置紅火蟻／白蟻／蚜蟲在其他泥／泥坑上，則不會被蜘蛛吃掉。</td>
+              <td data-label="攻擊範圍">—</td>
+              <td data-label="提醒與備註">在泥／泥坑上時有可能會被麻雀吃掉。</td>
+            </tr>
+            <tr>
+              <td data-label="卡牌"><strong>水黽</strong></td>
+              <td data-label="數量">1</td>
+              <td data-label="手牌上使用">
+                <ul class="opts">
+                  <li><b>(A)</b> 放在敵方的水／水坑上，並將此水／水坑上的所有蚊放入棄牌區。</li>
+                </ul>
+              </td>
+              <td data-label="場上效果／作用">若水黽在水／水坑上時，敵方在同一個水／水坑上放置蚊，該蚊依然會被在場的水黽立即吃掉，無需額外花費回合吃掉；若敵方放置蚊在其他水／水坑上，則不會被水黽吃掉。</td>
+              <td data-label="攻擊範圍">—</td>
+              <td data-label="提醒與備註">—</td>
+            </tr>
+            <tr>
+              <td data-label="卡牌"><strong>紅火蟻</strong></td>
+              <td data-label="數量">6</td>
+              <td data-label="手牌上使用">
+                <ul class="opts">
+                  <li><b>(A)</b> 放在己方的泥／泥坑上。</li>
+                  <li><b>(B)</b> 任意選擇 1 隻己方蜥蜴回 1 血；並將該「紅火蟻」放入棄牌區。</li>
+                </ul>
+              </td>
+              <td data-label="場上效果／作用">
+                在泥／泥坑上時：
+                <ul class="opts">
+                  <li><b>(B)</b> 任意選擇 1 隻己方蜥蜴回 1 血；並將該「紅火蟻」放入棄牌區。</li>
+                  <li><b>(C)</b> 需 2 張紅火蟻在同一個泥／泥坑上，才可以發動該效果：任意選擇對 1 隻敵方蜥蜴造成 2 傷害；並將這 2 張紅火蟻蓋在敵方蜥蜴上。</li>
+                  <li><b>(D)</b> 需 3 張紅火蟻在同一個泥／泥坑上，才可以發動該效果：任意選擇對 1 隻敵方蜥蜴造成 3 傷害；並將這 3 張紅火蟻蓋在敵方蜥蜴上。</li>
+                </ul>
+              </td>
+              <td data-label="攻擊範圍">
+                <span class="badge atk">盾 &gt; 殼 &gt; 血</span>
+                <span class="badge hit">可命中坑中蜥蜴</span>
+              </td>
+              <td data-label="提醒與備註">
+                <ul>
+                  <li>在泥／泥坑上時有可能會被蜘蛛或麻雀吃掉。</li>
+                  <li>攻擊敵方蜥蜴時，將「紅火蟻」蓋在蜥蜴的殼／盾／血上，代表已被扣除。</li>
+                  <li>當敵方使用卡牌回復該血時，血上的「紅火蟻」會自動被放入棄牌區。</li>
+                  <li>蓋在盾／殼上的「紅火蟻」，會隨着該盾／殼被扣除至 0 時，一併放入棄牌區。</li>
+                  <li>當該蜥蜴死亡時，其上的「紅火蟻」則會一併放入棄牌區。</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td data-label="卡牌"><strong>白蟻</strong></td>
+              <td data-label="數量">4</td>
+              <td data-label="手牌上使用">
+                <ul class="opts">
+                  <li><b>(A)</b> 放在己方的泥／泥坑上。</li>
+                  <li><b>(B)</b> 任意選擇 1 隻己方蜥蜴回 1 血；並將該「白蟻」放入棄牌區。</li>
+                </ul>
+              </td>
+              <td data-label="場上效果／作用">
+                在泥／泥坑上時：
+                <ul class="opts">
+                  <li><b>(B)</b> 任意選擇 1 隻己方蜥蜴回 1 血；並將該「白蟻」放入棄牌區。</li>
+                  <li><b>(C)</b> 需 2 張白蟻在同一個泥／泥坑上，才可以發動該效果：任意選擇 1 隻敵方蜥蜴扣除 2 盾；並將這 2 張白蟻蓋在敵方蜥蜴的盾上。</li>
+                  <li><b>(D)</b> 需 3 張白蟻在同一個泥／泥坑上，才可以發動該效果：任意選擇 1 隻敵方蜥蜴扣除 3 盾；並將這 3 張白蟻蓋在敵方蜥蜴的盾上。</li>
+                </ul>
+              </td>
+              <td data-label="攻擊範圍">
+                <span class="badge atk">只扣盾</span>
+                <span class="badge hit">可命中坑中蜥蜴</span>
+              </td>
+              <td data-label="提醒與備註">
+                <ul>
+                  <li>在泥／泥坑上時有可能會被蜘蛛或麻雀吃掉。</li>
+                  <li>攻擊敵方蜥蜴時，將「白蟻」蓋在蜥蜴的盾上，代表已被扣除。</li>
+                  <li>蓋在盾上的白蟻，會隨着該盾被扣除至 0 時，一併放入棄牌區。</li>
+                  <li>當該蜥蜴死亡時，其上的白蟻則會一併放入棄牌區。</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td data-label="卡牌"><strong>食人魚</strong></td>
+              <td data-label="數量">4</td>
+              <td data-label="手牌上使用">
+                <ul class="opts">
+                  <li><b>(A)</b> 放在己方的水／水坑上。</li>
+                </ul>
+              </td>
+              <td data-label="場上效果／作用">
+                在水／水坑上時：
+                <ul class="opts">
+                  <li><b>(B)</b> 需 2 張食人魚在同一個水／水坑上，才可以發動該效果：任意選擇對 1 隻敵方蜥蜴造成 2 傷害；並將這 2 張食人魚蓋在敵方蜥蜴上。</li>
+                  <li><b>(C)</b> 需 3 張食人魚在同一個水／水坑上，才可以發動該效果：任意選擇對 1 隻敵方蜥蜴造成 3 傷害；並將這 3 張食人魚蓋在敵方蜥蜴上。</li>
+                </ul>
+              </td>
+              <td data-label="攻擊範圍">
+                <span class="badge atk">血 &gt; 盾／殼</span>
+                <span class="badge no">不能攻擊坑中蜥蜴</span>
+              </td>
+              <td data-label="提醒與備註">
+                <ul>
+                  <li>在水／水坑上時有可能會被電鰻吃掉。</li>
+                  <li>攻擊敵方蜥蜴時，將「食人魚」蓋在蜥蜴的血上，代表已被扣除。</li>
+                  <li>當敵方使用卡牌回復該血時，血上的「食人魚」會自動被放入棄牌區。</li>
+                  <li>當該蜥蜴死亡時，其上的「食人魚」則會一併放入棄牌區。</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td data-label="卡牌"><strong>電鰻</strong></td>
+              <td data-label="數量">2</td>
+              <td data-label="手牌上使用">
+                <ul class="opts">
+                  <li><b>(A)</b> 放在己方的水／水坑上。</li>
+                </ul>
+              </td>
+              <td data-label="場上效果／作用">
+                在水／水坑上時：
+                <ul class="opts">
+                  <li><b>(B)</b> 將敵方場上 1 隻食人魚和該電鰻一併放入棄牌區。</li>
+                  <li><b>(C)</b> 任意選擇對 1 隻敵方蜥蜴造成 1 傷害；並將該電鰻蓋在敵方蜥蜴上。</li>
+                </ul>
+              </td>
+              <td data-label="攻擊範圍">
+                <span class="badge atk">血 &gt; 盾／殼</span>
+                <span class="badge no">不能攻擊坑中蜥蜴</span>
+              </td>
+              <td data-label="提醒與備註">
+                <ul>
+                  <li>攻擊敵方蜥蜴時，將「電鰻」蓋在蜥蜴的血上，代表已被扣除。</li>
+                  <li>當敵方使用卡牌回復該血時，血上的「電鰻」會自動被放入棄牌區。</li>
+                  <li>當該蜥蜴死亡時，其上的「電鰻」則會一併放入棄牌區。</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td data-label="卡牌"><strong>招潮蟹</strong></td>
+              <td data-label="數量">2</td>
+              <td data-label="手牌上使用">
+                <ul class="opts">
+                  <li><b>(A)</b> 放在己方的水／水坑上。</li>
+                </ul>
+              </td>
+              <td data-label="場上效果／作用">
+                在水／水坑上時：
+                <ul class="opts">
+                  <li><b>(B)</b> 將敵方場上 1 隻寄居蟹和該招潮蟹一併放入棄牌區。</li>
+                  <li><b>(C)</b> 任意選擇對 1 隻敵方蜥蜴造成 1 傷害；並將該招潮蟹蓋在敵方蜥蜴上。</li>
+                </ul>
+              </td>
+              <td data-label="攻擊範圍">
+                <span class="badge atk">血 &gt; 盾／殼</span>
+                <span class="badge no">不能攻擊坑中蜥蜴</span>
+              </td>
+              <td data-label="提醒與備註">
+                <ul>
+                  <li>寄居蟹在蜥蜴上時屬於殼的狀態，不會跟招潮蟹一起放入棄牌區。</li>
+                  <li>攻擊敵方蜥蜴時，將「招潮蟹」蓋在蜥蜴的血上，代表已被扣除。</li>
+                  <li>當敵方使用卡牌回復該血時，血上的「招潮蟹」會自動被放入棄牌區。</li>
+                  <li>當該蜥蜴死亡時，其上的「招潮蟹」則會一併放入棄牌區。</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td data-label="卡牌"><strong>寄居蟹</strong></td>
+              <td data-label="數量">2</td>
+              <td data-label="手牌上使用">
+                <ul class="opts">
+                  <li><b>(A)</b> 放在己方的水／水坑上。</li>
+                  <li><b>(B)</b> 放在任意 1 隻己方蜥蜴的底下，並為該蜥蜴加 1 殼。</li>
+                </ul>
+              </td>
+              <td data-label="場上效果／作用">
+                在水／水坑時：
+                <ul class="opts">
+                  <li><b>(C)</b> 放在任意 1 隻己方蜥蜴的底下，並為該蜥蜴加 2 殼。</li>
+                </ul>
+              </td>
+              <td data-label="攻擊範圍">—</td>
+              <td data-label="提醒與備註">
+                <ul>
+                  <li>在水／水坑上時有可能會被招潮蟹吃掉。</li>
+                  <li>殼被扣光後，寄居蟹需被放入棄牌區。</li>
+                  <li>當該蜥蜴死亡時，其上的寄居蟹則會一併放入棄牌區。</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td data-label="卡牌"><strong>麻雀</strong></td>
+              <td data-label="數量">1</td>
+              <td data-label="手牌上使用">
+                <ul class="opts">
+                  <li><b>(A)</b> 放在任何一方的泥／泥坑上；如有，可任意選擇並吃掉該泥／泥坑上任何一方的任意 1 隻紅火蟻／白蟻／蜘蛛／蚜蟲，再將選好的獵物反轉至背面，代表已被麻雀吃掉。</li>
+                </ul>
+              </td>
+              <td data-label="場上效果／作用">
+                在泥／泥坑上時：
+                <ul class="opts">
+                  <li><b>(B)</b> 移動該麻雀到任何一方的泥／泥坑上；如有，可任意選擇並吃掉該泥／泥坑上任何一方的任意 1 隻紅火蟻／白蟻／蜘蛛／蚜蟲，再將選好的獵物反轉至背面，代表已被麻雀吃掉。</li>
+                  <li><b>(C)</b> 需麻雀已經吃掉了 2 張卡牌，才可以發動該效果：任意選擇對 1 隻敵方蜥蜴造成 1 傷害；並將該麻雀蓋在敵方蜥蜴上。</li>
+                </ul>
+              </td>
+              <td data-label="攻擊範圍">
+                <span class="badge atk">盾 &gt; 殼 &gt; 血</span>
+                <span class="badge hit">可命中坑中蜥蜴</span>
+              </td>
+              <td data-label="提醒與備註">
+                <ul>
+                  <li>若麻雀已經吃掉了 2 張卡牌，就不能再吃掉任何卡牌。</li>
+                  <li>被麻雀吃掉的卡牌會被反轉至背面，代表已被麻雀吃掉；被反轉至背面的卡牌無法再被正常使用。</li>
+                  <li>攻擊敵方蜥蜴時，將「麻雀」蓋在蜥蜴的盾／殼／血上，代表已被扣除。</li>
+                  <li>麻雀發動攻擊後，可將場上 2 張被反轉至卡牌背面的卡牌放在棄牌區。</li>
+                  <li>當敵方使用卡牌回復該血時，血上的「麻雀」會自動被放入棄牌區。</li>
+                  <li>蓋在盾／殼上的「麻雀」，會隨着該盾／殼被扣除至 0 時，一併放入棄牌區。</li>
+                  <li>當該蜥蜴死亡時，其上的「麻雀」則會一併放入棄牌區。</li>
+                </ul>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== 植物 ===== -->
+    <section class="cat" data-cat="plant" id="cat-plant">
+      <h3>植物</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>卡牌</th><th>數量</th><th>手牌上使用</th><th>場上效果／作用</th><th>攻擊範圍</th><th>提醒與備註</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="卡牌"><strong>聖羅勒草</strong></td>
+              <td data-label="數量">2</td>
+              <td data-label="手牌上使用">
+                <ul class="opts">
+                  <li><b>(A)</b> 放在任意 1 隻己方蜥蜴的底下，並為該蜥蜴加 1 盾。</li>
+                  <li><b>(B)</b> 任意選擇 1 隻己方蜥蜴回 1 血；並將該「聖羅勒草」放入棄牌區。</li>
+                  <li><b>(C)</b> 將己方蜥蜴上的「傷口」和該「聖羅勒草」一併放入棄牌區。</li>
+                </ul>
+              </td>
+              <td data-label="場上效果／作用">—</td>
+              <td data-label="攻擊範圍">—</td>
+              <td data-label="提醒與備註">
+                <ul>
+                  <li>只有「聖羅勒草」能將「傷口」一併放入棄牌區。</li>
+                  <li>盾被扣光後，聖羅勒草需被放入棄牌區。</li>
+                  <li>當該蜥蜴死亡時，其上的聖羅勒草則會一併放入棄牌區。</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td data-label="卡牌"><strong>葉</strong></td>
+              <td data-label="數量">2</td>
+              <td data-label="手牌上使用">
+                <ul class="opts">
+                  <li><b>(A)</b> 放在任意 1 隻己方蜥蜴的底下，並為該蜥蜴加 2 盾。</li>
+                </ul>
+              </td>
+              <td data-label="場上效果／作用">—</td>
+              <td data-label="攻擊範圍">—</td>
+              <td data-label="提醒與備註">
+                <ul>
+                  <li>盾被扣光後，葉需被放入棄牌區。</li>
+                  <li>當該蜥蜴死亡時，其上的葉則會一併放入棄牌區。</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td data-label="卡牌"><strong>荷葉</strong></td>
+              <td data-label="數量">2</td>
+              <td data-label="手牌上使用">
+                <ul class="opts">
+                  <li><b>(A)</b> 放在己方的水坑上。</li>
+                  <li><b>(B)</b> 放在任意 1 隻己方蜥蜴的底下，並為該蜥蜴加 1 盾。</li>
+                </ul>
+              </td>
+              <td data-label="場上效果／作用">
+                在水坑上時：
+                <ul class="opts">
+                  <li><b>(C)</b> 放在任意 1 隻己方蜥蜴的底下，並為該蜥蜴加 3 盾。</li>
+                </ul>
+              </td>
+              <td data-label="攻擊範圍">—</td>
+              <td data-label="提醒與備註">
+                <ul>
+                  <li>荷葉在水坑上時，荷葉不能被攻擊。</li>
+                  <li>盾被扣光後，荷葉需被放入棄牌區。</li>
+                  <li>當該蜥蜴死亡時，其上的荷葉則會一併放入棄牌區。</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td data-label="卡牌"><strong>荊棘</strong></td>
+              <td data-label="數量">2</td>
+              <td data-label="手牌上使用">
+                <ul class="opts">
+                  <li><b>(A)</b> 放在任意 1 隻己方蜥蜴的底下，並為該蜥蜴加 1 盾。</li>
+                </ul>
+              </td>
+              <td data-label="場上效果／作用">若敵方使用「牙」、「爪」攻擊此荊棘的盾時，己方可立即選擇對 1 隻敵方蜥蜴造成 1 傷害，無需額外花費回合反擊；並將該「荊棘」蓋在敵方蜥蜴上。</td>
+              <td data-label="攻擊範圍">
+                <span class="badge atk">血 &gt; 盾／殼</span>
+                <span class="badge hit">可命中坑中蜥蜴</span>
+              </td>
+              <td data-label="提醒與備註">
+                <ul>
+                  <li>盾被扣光後，荊棘需被放入棄牌區。</li>
+                  <li>當該蜥蜴死亡時，其上的荊棘則會一併放入棄牌區。</li>
+                </ul>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== 狀態 ===== -->
+    <section class="cat" data-cat="status" id="cat-status">
+      <h3>狀態</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>卡牌</th><th>數量</th><th>手牌上使用</th><th>場上效果／作用</th><th>攻擊範圍</th><th>提醒與備註</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="卡牌"><strong>傷口</strong></td>
+              <td data-label="數量">1</td>
+              <td data-label="手牌上使用">
+                <ul class="opts">
+                  <li><b>(A)</b> 放在任意 1 隻己方蜥蜴的底下。</li>
+                </ul>
+              </td>
+              <td data-label="場上效果／作用">每次該蜥蜴的血量下降時，該蜥蜴會立即再被扣除 1 血；並將該「傷口」放入棄牌區。</td>
+              <td data-label="攻擊範圍">—</td>
+              <td data-label="提醒與備註">
+                <ul>
+                  <li>只有「聖羅勒草」能將「傷口」一併放入棄牌區。</li>
+                  <li>當該蜥蜴死亡時，其上的傷口會一併放入棄牌區。</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td data-label="卡牌"><strong>斷尾</strong></td>
+              <td data-label="數量">1</td>
+              <td data-label="手牌上使用">
+                <ul class="opts">
+                  <li><b>(A)</b> 放在任意 1 隻己方蜥蜴的底下。</li>
+                </ul>
+              </td>
+              <td data-label="場上效果／作用">該蜥蜴死亡時，會立即復活並回 1 血；並將該「斷尾」放入棄牌區。</td>
+              <td data-label="攻擊範圍">—</td>
+              <td data-label="提醒與備註">蜥蜴復活後，其上的其他卡牌依然保留在蜥蜴上。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </section>
+
+  <!-- ========== 說明書符錄 ========== -->
+  <section id="appendix">
+    <h2>說明書符錄</h2>
+
+    <h3 id="pit-water">水坑（由水與坑結合而成）</h3>
+    <p><b>作用：</b>場上的水坑可疊加 荷葉、蚊、食人魚、寄居蟹、招潮蟹。</p>
+    <p><b>提醒：</b>水坑只能用「暴曬」才可以清除坑上的水。蜥蜴不能停留在水坑裏。</p>
+
+    <h3 id="pit-mud">泥坑（由泥與坑結合而成）</h3>
+    <p><b>作用：</b>場上的泥坑可疊加 蜘蛛、紅火蟻、白蟻、麻雀、蚜蟲。</p>
+    <p><b>提醒：</b>蜥蜴不能停留在泥坑裏。</p>
+
+    <h3 id="common-notes">所有卡牌的備註</h3>
+    <p>以下為各卡牌備註中重複出現的通則：</p>
+    <ul>
+      <li>攻擊敵方蜥蜴時，將卡牌蓋在蜥蜴的血上（或盾／殼上），代表已被扣除；能看到多少血，就代表還剩多少血。</li>
+      <li>當敵方使用卡牌回復該血時，血上的卡牌會一併被放入棄牌區。</li>
+      <li>蓋在盾／殼上的卡牌，會隨着該盾／殼被扣除至 0 時，一併放入棄牌區。</li>
+      <li>當該蜥蜴死亡時，其上的卡牌會一併放入棄牌區。</li>
+      <li>被反轉至背面的卡牌無法再被正常使用（麻雀）。</li>
+    </ul>
+  </section>
+
+</div>
+</main>
+
+<!-- ===== 回到頂端 ===== -->
+<button id="toTop" type="button">↑ 回到頂端</button>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- 行動裝置目錄開關 ---------- */
+  var sidebar    = document.getElementById('sidebar');
+  var scrim      = document.getElementById('scrim');
+  var menuToggle = document.getElementById('menuToggle');
+
+  function closeMenu(){
+    sidebar.classList.remove('open');
+    scrim.classList.remove('show');
+    menuToggle.setAttribute('aria-expanded','false');
+  }
+
+  menuToggle.addEventListener('click', function(){
+    var open = !sidebar.classList.contains('open');
+    sidebar.classList.toggle('open', open);
+    scrim.classList.toggle('show', open);
+    menuToggle.setAttribute('aria-expanded', String(open));
+  });
+  scrim.addEventListener('click', closeMenu);
+  Array.prototype.forEach.call(document.querySelectorAll('.nav a'), function(a){
+    a.addEventListener('click', closeMenu);
+  });
+
+  /* ---------- 卡牌搜尋與類別篩選 ---------- */
+  var searchInput = document.getElementById('cardSearch');
+  var chips       = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cats        = Array.prototype.slice.call(document.querySelectorAll('.cat'));
+  var noResult    = document.getElementById('noResult');
+  var activeCat   = 'all';
+
+  function applyFilter(){
+    var q = searchInput.value.trim().toLowerCase();
+    var total = 0;
+
+    cats.forEach(function(cat){
+      var catMatch = (activeCat === 'all') || (cat.dataset.cat === activeCat);
+      var visible = 0;
+
+      Array.prototype.forEach.call(cat.querySelectorAll('tbody tr'), function(tr){
+        var hit = catMatch && (q === '' || tr.textContent.toLowerCase().indexOf(q) !== -1);
+        tr.hidden = !hit;
+        if (hit) visible++;
+      });
+
+      cat.hidden = (visible === 0);
+      total += visible;
+    });
+
+    noResult.hidden = (total !== 0);
+  }
+
+  searchInput.addEventListener('input', applyFilter);
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      activeCat = chip.dataset.cat;
+      chips.forEach(function(c){ c.classList.toggle('active', c === chip); });
+      applyFilter();
+    });
+  });
+
+  /* ---------- 回到頂端 ---------- */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 500);
+  }, { passive: true });
+
+  toTop.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  /* ---------- 目錄目前章節高亮 ---------- */
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a[href^="#"]'));
+  var map = new Map();
+  links.forEach(function(a){
+    var el = document.getElementById(a.getAttribute('href').slice(1));
+    if (el) map.set(el, a);
+  });
+
+  if ('IntersectionObserver' in window && map.size){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (!entry.isIntersecting) return;
+        links.forEach(function(l){ l.classList.remove('active'); });
+        var link = map.get(entry.target);
+        if (link) link.classList.add('active');
+      });
+    }, { rootMargin: '-15% 0px -70% 0px', threshold: 0 });
+
+    map.forEach(function(link, el){ io.observe(el); });
+  }
+})();
+</script>
+</body>
+</html>
